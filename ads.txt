@@ -1,3 +1,1 @@
-# Google AdSense Authorized Digital Sellers (ads.txt)
-# Official domain: https://aapkaresult.in
 google.com, pub-8748745076492284, DIRECT, f08c47fec0942fa0
