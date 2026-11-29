@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://aapkaresult.in/latest-jobs.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -68,25 +68,25 @@
   </url>
   <url>
     <loc>https://aapkaresult.in/admit-cards.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://aapkaresult.in/answer-key.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aapkaresult.in/syllabus.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aapkaresult.in/admission.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://aapkaresult.in/rrb-group-d.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://aapkaresult.in/ibps-rrb.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -526,6 +526,36 @@
     <loc>https://aapkaresult.in/news/cbse-board-exam-2027-practical-datesheet-guidelines</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aapkaresult.in/bpsc-aedo-recruitment-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://aapkaresult.in/aissee-sainik-school-admission-2027</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://aapkaresult.in/meri-yogyata-job-finder</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aapkaresult.in/dost-challenge-quiz</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aapkaresult.in/form-rejection-checker</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 </urlset>

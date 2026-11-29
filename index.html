@@ -136,6 +136,103 @@
       color: #2563eb;
       font-weight: 800;
     }
+    .hero-smart-wrap {
+      margin: 10px auto 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-smart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 50px;
+      border: 1px solid #000000;
+      color: #ffffff !important;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-decoration: none !important;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hero-smart-btn::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -150%;
+      width: 48%;
+      height: 220%;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(25deg);
+      pointer-events: none;
+      animation: buttonGlassShineSweep 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .hero-smart-btn:hover {
+      transform: translateY(-2px);
+    }
+    .hero-smart-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    .smart-btn-yogyata {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%);
+      box-shadow: 0 4px 14px rgba(67, 56, 202, 0.35);
+    }
+    .smart-btn-yogyata:hover {
+      box-shadow: 0 6px 20px rgba(67, 56, 202, 0.55);
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%);
+    }
+    .smart-btn-yogyata::after { animation-delay: 0.6s; }
+    .smart-btn-dost {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #ef4444 100%);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+    .smart-btn-dost:hover {
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.55);
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #dc2626 100%);
+    }
+    .smart-btn-dost::after { animation-delay: 1.8s; }
+    .smart-btn-scanner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+    }
+    .smart-btn-scanner:hover {
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.55);
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 50%, #0d9488 100%);
+    }
+    .smart-btn-scanner::after { animation-delay: 3.0s; }
+    .smart-mini-pill {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    @media (max-width: 600px) {
+      .hero-smart-wrap {
+        flex-direction: column;
+        padding: 0 16px;
+        gap: 9px;
+      }
+      .hero-smart-btn {
+        width: 100%;
+        max-width: 300px;
+        height: 44px;
+        font-size: 13.5px;
+      }
+    }
     @media (max-width: 768px) {
       .hero-header-section {
         padding: 12px 10px 4px !important;
@@ -315,14 +412,13 @@
     <span class="ticker-badge">&#128293; FLASH UPDATES </span>
     <div class="ticker-content">
       <marquee onmouseover="this.stop();" onmouseout="this.start();">
-        <a href="/army-agniveer.html" style="font-weight:700; color:#dc2626;">🏆 Indian Army Agniveer Final Result 2026 Declared &bull; Download ARO &amp; ZRO Wise Selection Merit List PDF</a> &bull;
-        <a href="/uptet-exam-2027-online-form" style="font-weight:700; color:#dc2626;">📢 UPTET Exam 2027 Online Form (Advt 10/2026) &amp; OTR Registration Active (Apply Till 23 Dec 2026)</a> &bull;
-        <a href="/nlc-executive-recruitment-2026" style="font-weight:700; color:#dc2626;">🚀 NLC India Executive Recruitment 2026 (145 Posts, Advt 11/2026) Online Form Active (Apply Till 19 Dec 2026)</a> &bull;
-        <a href="/assam-rifles-tradesman" style="font-weight:700; color:#dc2626;">🔥 Assam Rifles Technical &amp; Tradesman Rally 2026 (354 Posts) Online Form Active (Apply Till 14 Dec 2026)</a> &bull;
-        <a href="/upsssc-lower-subordinate.html" style="font-weight:700; color:#2563eb;">🚀 UPSSSC Combined Lower Subordinate (10+2 Level, 1,784 Posts) Last Date Tomorrow (30 Nov 2026)</a> &bull;
-        <a href="/cbse-board-result.html">📢 CBSE Board Class 10th &amp; 12th Official Date Sheet 2027 Released (Exams from 16 Feb 2027)</a> &bull;
-        <a href="/up-police-constable.html">🔥 UP Police Constable Final Result &amp; Cutoff Merit List 2026 Declared</a> &bull;
-        <a href="/ssc-gd-constable.html">SSC GD Constable 2026 Revised Result &amp; Merit List Out</a> &bull;
+        <a href="/bpsc-aedo-recruitment-2026" style="font-weight:700; color:#dc2626;">🚀 Bihar BPSC AEDO Recruitment 2026 (935 Posts, Advt 16/2026) Notification Out &bull; Apply 01 Dec to 31 Dec</a> &bull;
+        <a href="/ibps-rrb.html" style="font-weight:700; color:#dc2626;">🎟️ IBPS RRB Clerk Prelims Admit Card 2026 Out &bull; Download Call Letter for 6, 12 &amp; 13 Dec Exam</a> &bull;
+        <a href="/railway-station-master-recruitment.html" style="font-weight:700; color:#dc2626;">✏️ Railway RRB Station Master (CEN 08/2026) Correction / Edit Form Active (28 Nov to 07 Dec)</a> &bull;
+        <a href="/army-agniveer.html" style="font-weight:700; color:#dc2626;">🏆 Indian Army Agniveer Final Result 2026 Declared &bull; Download ARO &amp; ZRO Merit List PDF</a> &bull;
+        <a href="/aissee-sainik-school-admission-2027" style="font-weight:700; color:#2563eb;">🎓 NTA Sainik School (AISSEE 2027) Class 6 &amp; 9 Online Form Open (Last Date: 02 Dec 2026)</a> &bull;
+        <a href="/uptet-exam-2027-online-form" style="font-weight:700; color:#dc2626;">📢 UPTET Exam 2027 Online Form &amp; OTR Registration Active (Apply Till 23 Dec 2026)</a> &bull;
+        <a href="/nlc-executive-recruitment-2026">NLC India Executive Recruitment 2026 (145 Posts) Online Form Active Till 19 Dec</a> &bull;
         <a href="/free-test-weekly.html">Attempt Free Online Mock Tests (UP Police, SSC GD &amp; Army Agniveer)</a>
       </marquee>
     </div>
@@ -366,6 +462,21 @@
         <span class="hero-btn-title">📰 Daily News 2026</span>
       </a>
     </div>
+
+    <div class="hero-smart-wrap">
+      <a href="/meri-yogyata-job-finder" class="hero-smart-btn smart-btn-yogyata" title="Meri Yogyata Qualification & Age Job Finder">
+        <span>🎯 Meri Yogyata Job Finder</span>
+        <span class="smart-mini-pill">NEW</span>
+      </a>
+      <a href="/dost-challenge-quiz" class="hero-smart-btn smart-btn-dost" title="1v1 Dost Challenge Rapid Quiz">
+        <span>⚔️ 1v1 Dost Challenge Quiz</span>
+        <span class="smart-mini-pill">1v1</span>
+      </a>
+      <a href="/form-rejection-checker" class="hero-smart-btn smart-btn-scanner" title="Form Photo & Signature Rejection Checker">
+        <span>🪪 Photo Rejection Checker</span>
+        <span class="smart-mini-pill">SAFE</span>
+      </a>
+    </div>
   </section>
 
   
@@ -382,17 +493,16 @@
         <span class="box-tag">Live 2026</span>
       </div>
       <ul>
+        <li><a href="bpsc-aedo-recruitment-2026">Bihar BPSC AEDO Recruitment Online Form 2026 (935 Posts)</a></li>
+        <li><a href="railway-station-master-recruitment.html">Railway RRB Station Master Correction / Edit Form 2026 (1,265 Posts)</a></li>
         <li><a href="uptet-exam-2027-online-form">UPTET Exam 2027 Online Form (Advt 10/2026 &ndash; Primary &amp; Upper Primary)</a></li>
         <li><a href="nlc-executive-recruitment-2026">NLC India Executive Recruitment Online Form 2026 (145 Posts)</a></li>
         <li><a href="assam-rifles-tradesman">Assam Rifles Technical &amp; Tradesman Rally Online Form 2026 (354 Posts)</a></li>
         <li><a href="upsssc-lower-subordinate.html">UPSSSC Combined Lower Subordinate (10+2 Inter Level) Online Form 2026 (1,784 Posts)</a></li>
-        <li><a href="isro-sdsc-shar-apprentice.html">ISRO SDSC SHAR Various Trade Apprentice Online Form 2026 (400 Posts)</a></li>
-        <li><a href="railway-station-master-recruitment.html">Railway RRB Station Master Recruitment Online Form 2026 (1,265 Posts)</a></li>
-        <li><a href="bhel-artisan.html">BHEL Artisan Grade-IV Various Trade Online Form 2026 (660 Posts)</a></li>
-        <li><a href="dsssb-sweeper-chowkidar.html">DSSSB Sweeper &amp; Chowkidar Recruitment Online Form 2026 (25 Posts)</a></li>
-        <li><a href="irel-tradesman-trainee.html">IREL Tradesman Trainee Recruitment Online Form 2026 (131 Posts)</a></li>
-        <li><a href="rrb-ntpc-graduate.html">Railway RRB NTPC Graduate Level Recruitment Form 2026 (3,548 Posts)</a></li>
         <li><a href="up-anganwadi.html">UP Anganwadi Worker &amp; Helper District-Wise Online Form 2026 (53,289 Posts)</a></li>
+        <li><a href="isro-sdsc-shar-apprentice.html">ISRO SDSC SHAR Various Trade Apprentice Recruitment 2026 (400 Posts)</a></li>
+        <li><a href="bhel-artisan.html">BHEL Artisan Grade-IV Various Trade Recruitment 2026 (660 Posts)</a></li>
+        <li><a href="rrb-ntpc-graduate.html">Railway RRB NTPC Graduate Level Recruitment 2026 (3,548 Posts)</a></li>
       </ul>
       <a href="latest-jobs.html" class="box-footer-link">View All Latest Jobs &rarr;</a>
     </div>
@@ -404,15 +514,15 @@
         <span class="box-tag">Available</span>
       </div>
       <ul>
-        <li><a href="cbse-board-result.html">CBSE Board Class 10th &amp; 12th Exam Date Sheet / Time Table 2027</a></li>
+        <li><a href="ibps-rrb.html">IBPS RRB Clerk (Office Assistant) Prelims Admit Card 2026 Out (Exam: 6, 12 &amp; 13 Dec)</a></li>
+        <li><a href="ssc-gd-constable.html">SSC GD Constable Physical Efficiency Test (PET/PST) Admit Card 2026 (Active)</a></li>
+        <li><a href="ctet-result.html">CBSE CTET December 2026 Exam City Intimation Slip &amp; Admit Card (12&ndash;13 Dec)</a></li>
+        <li><a href="cbse-board-result.html">CBSE Board Class 10th &amp; 12th Official Exam Date Sheet / Time Table 2027</a></li>
         <li><a href="rrb-je.html">Railway RRB Junior Engineer (JE) Stage-1 CBT City Slip &amp; Admit Card 2026</a></li>
         <li><a href="indian-airforce.html">Indian Airforce Agniveer Vayu Exam City Slip &amp; Admit Card 2026</a></li>
         <li><a href="bhel-artisan.html">BHEL Artisan Grade-IV CBT Exam Date &amp; Hall Ticket Schedule 2026</a></li>
         <li><a href="bssc-inter-level.html">Bihar BSSC 2nd Inter Level Combined Prelim Exam Admit Card 2026</a></li>
-        <li><a href="ssc-gd-constable.html">SSC GD Constable Physical Efficiency Test (PET/PST) Call Letter 2026</a></li>
-        <li><a href="army-agniveer.html">Indian Army Agniveer Physical Rally Admit Card / Hall Ticket 2026</a></li>
         <li><a href="up-home-guard.html">UP Home Guard Physical Measurement &amp; Endurance Test Call Letter</a></li>
-        <li><a href="rrb-ntpc-graduate.html">Railway RRB NTPC Graduate Level CBT-1 Exam City Intimation Slip</a></li>
       </ul>
       <a href="admit-cards.html" class="box-footer-link">View All Hall Tickets &rarr;</a>
     </div>
@@ -425,11 +535,11 @@
       </div>
       <ul>
         <li><a href="army-agniveer.html">Indian Army Agniveer Final Result &amp; ARO-Wise Merit List PDF 2026 Declared</a></li>
-        <li><a href="india-post-gds.html">India Post GDS 1st Merit List &amp; Circle-Wise Cutoff Marks 2026</a></li>
+        <li><a href="rrb-group-d.html">Railway RRB Group D (Level-1) CBT Result, Cutoff &amp; Scorecard 2026 Declared</a></li>
+        <li><a href="india-post-gds.html">India Post GDS Merit List &amp; Circle-Wise Cutoff Marks 2026</a></li>
         <li><a href="ssc-gd-constable.html">SSC GD Constable Revised Result &amp; Selection Merit List 2026</a></li>
         <li><a href="up-police-constable.html">UP Police Constable Final Result, Cutoff &amp; Selection List 2026</a></li>
         <li><a href="upsssc-lekhpal.html">UPSSSC Rajasva Lekhpal Mains Final Result &amp; Cutoff Marks 2026</a></li>
-        <li><a href="ibps-rrb.html">IBPS RRB 13th Reserve List &amp; Provisional Allotment Result 2026</a></li>
         <li><a href="indian-navy-mr.html">Indian Navy Agniveer MR Stage-1 &amp; Final Selection Result 2026</a></li>
         <li><a href="ssc-cgl.html">SSC CGL Tier-1 Examination Result &amp; Category-Wise Cutoff Marks</a></li>
         <li><a href="up-board-result.html">UP Board Class 10th &amp; 12th Result &amp; Marksheet Verification</a></li>
@@ -445,15 +555,15 @@
         <span class="box-tag">Official</span>
       </div>
       <ul>
-        <li><a href="ssc-cgl.html">SSC CGL Tier-1 Official Answer Key &amp; Candidate Response Sheet 2026</a></li>
-        <li><a href="rrb-group-d.html">Railway RRB Group D (Level-1) CBT Response Sheet &amp; Answer Key 2026</a></li>
+        <li><a href="ssc-cgl.html">SSC CGL Tier-1 Official Answer Key &amp; Candidate Response Sheet 2026 Out</a></li>
+        <li><a href="upsssc-forest-guard-answer-key.html">UPSSSC Forest Guard / Instructor Mains Written Exam Official Answer Key 2026</a></li>
+        <li><a href="rrb-technician-answer-key.html">Railway RRB Technician Grade-1 &amp; Grade-3 CBT Response Sheet &amp; Answer Key</a></li>
+        <li><a href="nta-ugc-net-answer-key.html">NTA UGC NET Provisional Answer Key, Response Sheet &amp; Objection Tracker</a></li>
+        <li><a href="rrb-group-d.html">Railway RRB Group D (Level-1) Final Master Answer Key &amp; Question Paper</a></li>
         <li><a href="dsssb-mts.html">DSSSB Multi Tasking Staff (MTS) Tier-1 CBT Official Answer Key</a></li>
-        <li><a href="ssc-gd-constable.html">SSC GD Constable Computer Based Exam Final Answer Key &amp; Paper</a></li>
-        <li><a href="up-police-constable.html">UP Police Constable Written Exam Shift-Wise Final Answer Key</a></li>
-        <li><a href="upsssc-lekhpal.html">UPSSSC Rajasva Lekhpal Mains Revised Official Answer Key PDF</a></li>
-        <li><a href="rrb-technician-answer-key.html">Railway RRB Technician CBT Response Sheet &amp; Provisional Key</a></li>
-        <li><a href="upsssc-forest-guard-answer-key.html">UPSSSC Forest Guard (Van Daroga) Mains Official Answer Key PDF</a></li>
-        <li><a href="nta-ugc-net-answer-key.html">NTA UGC NET Recorded Responses &amp; Provisional Answer Key 2026</a></li>
+        <li><a href="up-police-constable.html">UP Police Constable Final Revised Answer Key (All Shifts PDF)</a></li>
+        <li><a href="ssc-gd-constable.html">SSC GD Constable CBT Final Answer Key &amp; Marks</a></li>
+        <li><a href="rrb-je.html">Railway RRB Junior Engineer (JE) CBT-1 Provisional Answer Key</a></li>
       </ul>
       <a href="answer-key.html" class="box-footer-link">View All Answer Keys &rarr;</a>
     </div>
@@ -465,13 +575,13 @@
         <span class="box-tag">Patterns</span>
       </div>
       <ul>
+        <li><a href="bpsc-aedo-recruitment-2026">Bihar BPSC AEDO (935 Posts) Official 3-Paper Exam Pattern &amp; Syllabus 2026</a></li>
+        <li><a href="uptet-exam-2027-online-form">UPTET Exam 2027 Paper-I &amp; Paper-II Official Exam Pattern &amp; Syllabus</a></li>
         <li><a href="up-police-constable.html">UP Police Constable Subject-Wise Detailed Syllabus &amp; Pattern</a></li>
         <li><a href="ssc-gd-constable.html">SSC GD Constable Exam Pattern &amp; Full Official Syllabus PDF</a></li>
         <li><a href="rrb-group-d.html">Railway RRB Group D (Level-1) Marking Scheme &amp; Topic Weightage</a></li>
         <li><a href="upsssc-lekhpal.html">UPSSSC Rajasva Lekhpal Gram Samaj &amp; General Knowledge Syllabus</a></li>
         <li><a href="ssc-cgl.html">SSC CGL Tier-1 &amp; Tier-2 Revised Examination Pattern &amp; Syllabus</a></li>
-        <li><a href="rrb-ntpc-graduate.html">Railway RRB NTPC Graduate Level CBT-1 &amp; CBT-2 Detailed Syllabus</a></li>
-        <li><a href="bssc-inter-level.html">Bihar BSSC 2nd Inter Level Combined Competitive Exam Blueprint</a></li>
         <li><a href="ibps-po-clerk-syllabus.html">IBPS Bank PO &amp; Clerk Prelims + Mains Complete Syllabus 2026</a></li>
         <li><a href="upsc-ias-syllabus.html">UPSC IAS Civil Services (CSE) Prelims, CSAT &amp; Mains Blueprint</a></li>
       </ul>
@@ -485,14 +595,14 @@
         <span class="box-tag">2026</span>
       </div>
       <ul>
-        <li><a href="up-scholarship-2026.html">UP Scholarship 2026-27 Online Form (Pre &amp; Post-Matric Registration)</a></li>
-        <li><a href="cuet-ug-result.html">NTA CUET UG 2026 Central Universities Common Entrance Portal</a></li>
+        <li><a href="aissee-sainik-school-admission-2027">NTA All India Sainik School (AISSEE) 2027 Class 6 &amp; 9 Online Form (Till 02 Dec)</a></li>
+        <li><a href="up-scholarship-2026.html">UP Scholarship 2026-27 Correction, Institute Verification &amp; Status Portal</a></li>
+        <li><a href="cuet-ug-result.html">NTA CUET UG Central Universities Common Entrance &amp; Counseling Portal</a></li>
         <li><a href="jeecup-polytechnic-admission.html">UP Polytechnic JEECUP Diploma Entrance Registration &amp; Counseling</a></li>
-        <li><a href="neet-ug-result.html">NTA NEET UG 2026 Medical Entrance &amp; Counseling Information</a></li>
-        <li><a href="jee-main-result.html">NTA JEE Main 2026 Engineering Entrance &amp; JoSAA Counseling</a></li>
+        <li><a href="neet-ug-result.html">NTA NEET UG Medical Entrance &amp; MCC Counseling Information</a></li>
+        <li><a href="jee-main-result.html">NTA JEE Main Engineering Entrance &amp; JoSAA Counseling</a></li>
         <li><a href="aktu-bteup-exam-form.html">AKTU / BTEUP Uttar Pradesh Odd/Even Semester Exam Form</a></li>
         <li><a href="navodaya-vidyalaya-admission.html">NVS Navodaya Vidyalaya Class 6 &amp; 9 Lateral Entry Admission Test</a></li>
-        <li><a href="bhu-admission-portal.html">Banaras Hindu University (BHU) UG &amp; PG CAP Counseling Portal</a></li>
         <li><a href="du-csas-admission.html">University of Delhi (DU) CSAS UG Admission &amp; Seat Allocation</a></li>
       </ul>
       <a href="admission.html" class="box-footer-link">View All Admissions &rarr;</a>
@@ -619,13 +729,15 @@
   <section style="max-width: 1200px; margin: 0 auto 32px; padding: 0 14px; box-sizing: border-box;">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
 
-      <!-- COLUMN 1: 7 ORIGINAL INTERACTIVE STUDENT TOOLS -->
+      <!-- COLUMN 1: 10 INTERACTIVE STUDENT TOOLS -->
       <div style="background: #f8fafc; border: 1px solid #000000; border-radius: 8px; overflow: hidden;">
         <div style="background: #0f172a; color: #ffffff; padding: 11px 16px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between;">
           <span>&#128736;&#65039; Free Sarkari Form Tools &amp; Calculators</span>
           <a href="sarkari-tools.html" style="color: #93c5fd; font-size: 12px; font-weight: 700; text-decoration: none;">All Tools &rarr;</a>
         </div>
         <ul style="list-style: none; margin: 0; padding: 6px 0;">
+          <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="/meri-yogyata-job-finder" style="color: #0f172a; font-weight: 800; font-size: 13.5px; text-decoration: none;">🎯 Meri Yogyata &ndash; Qualification &amp; Age Sarkari Job Finder (NEW)</a></li>
+          <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="/form-rejection-checker" style="color: #0f172a; font-weight: 800; font-size: 13.5px; text-decoration: none;">🪪 Form Photo &amp; Signature Rejection Checker + Auto-Fix (NEW)</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="sarkari-photo-resizer.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">Sarkari Photo &amp; Signature Resizer (20KB&ndash;50KB With Name &amp; Date)</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="sarkari-pdf-compressor.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">Online Sarkari PDF Size Compressor (Under 100KB / 200KB / 300KB)</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="age-calculator.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">Govt Exam Eligibility Age &amp; Category Relaxation Calculator</a></li>
@@ -643,6 +755,7 @@
           <a href="free-test-weekly.html" style="color: #93c5fd; font-size: 12px; font-weight: 700; text-decoration: none;">Mock Hub &rarr;</a>
         </div>
         <ul style="list-style: none; margin: 0; padding: 6px 0;">
+          <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="/dost-challenge-quiz" style="color: #0f172a; font-weight: 800; font-size: 13.5px; text-decoration: none;">⚔️ 1v1 Dost Challenge Rapid Quiz (2-Min WhatsApp Battle &ndash; NEW)</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="up-police-mock-button.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">UP Police Constable Live Mock Test &amp; Notebook Topic Breakdown</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="up-police-mocks-page.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">UP Police Constable 10 Full-Length Free Practice Test Series</a></li>
           <li style="padding: 8px 16px; border-bottom: 1px solid #e2e8f0;"><a href="ssc-gd-mock-button.html" style="color: #1e3a8a; font-weight: 600; font-size: 13.5px; text-decoration: none;">SSC GD Constable CBT Mock Test &amp; Subject-Wise Notebook Syllabus</a></li>
