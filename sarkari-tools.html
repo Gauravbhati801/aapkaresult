@@ -133,362 +133,286 @@
 
   <main class="job-page-container">
     <style>
-      .tool-hub-card:hover { transform: translateY(-4px) !important; box-shadow: 0 12px 28px rgba(15,23,42,0.12) !important; }
-      .tool-btn-primary { position: relative; overflow: hidden; border-radius: 50px !important; border: 1px solid #000000 !important; transition: transform 0.2s ease, box-shadow 0.2s ease !important; }
+      .tools-compact-hero {
+        background: #f8fafc;
+        border: 1px solid #000000;
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: center;
+        margin-bottom: 16px;
+        box-sizing: border-box;
+        max-width: 100%;
+      }
+      .tools-compact-hero h1 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 4px 0;
+        line-height: 1.3;
+      }
+      .tools-compact-hero p {
+        font-size: 0.88rem;
+        color: #475569;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.4;
+      }
+      .tools-directory-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .tool-hub-card {
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1.5px solid #cbd5e1;
+        padding: 14px 16px;
+        box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .tool-hub-card:hover { transform: translateY(-3px) !important; box-shadow: 0 10px 24px rgba(15,23,42,0.10) !important; }
+      .tool-card-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tool-card-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+        border: 1px solid #e2e8f0;
+      }
+      .tool-card-headings { min-width: 0; flex: 1; }
+      .tool-card-headings h2 {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 2px 0;
+        line-height: 1.3;
+      }
+      .tool-card-sub {
+        font-size: 12px;
+        color: #475569;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.35;
+      }
+      .tool-tag-mini {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2.5px 7px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .tool-btn-primary {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        font-weight: 800;
+        text-decoration: none !important;
+        color: #ffffff !important;
+        border-radius: 50px !important;
+        border: 1px solid #000000 !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        white-space: normal !important;
+        text-align: center !important;
+        line-height: 1.3 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
       .tool-btn-primary::after { content: ""; position: absolute; top: -60%; left: -150%; width: 48%; height: 220%; background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%); transform: rotate(25deg); pointer-events: none; animation: hubBtnShine 4.5s cubic-bezier(0.4,0,0.2,1) infinite; }
       @keyframes hubBtnShine { 0% { left: -150%; } 28%, 100% { left: 200%; } }
       .tool-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
       .tool-btn-primary:active { transform: translateY(1px) scale(0.98); }
+      @media (max-width: 640px) {
+        .tools-compact-hero { padding: 11px 12px; margin-bottom: 12px; }
+        .tools-compact-hero h1 { font-size: 1.15rem; }
+        .tools-compact-hero p { font-size: 12px; }
+        .tools-directory-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+        .tool-hub-card { padding: 11px 12px !important; gap: 8px !important; }
+        .tool-card-ico { width: 34px; height: 34px; font-size: 18px; }
+        .tool-card-headings h2 { font-size: 0.94rem; }
+        .tool-card-sub { font-size: 11.5px; }
+        .tool-btn-primary { font-size: 12.5px !important; padding: 9px 12px !important; }
+      }
     </style>
 
-    <!-- HERO HEADER BANNER -->
-    <section style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #ffffff; padding: 34px 22px; border-radius: 16px; text-align: center; margin-bottom: 26px; box-shadow: 0 6px 20px rgba(37,99,235,0.15);">
-      <span style="background: rgba(255,255,255,0.18); padding: 5px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 12px;">
-        🛠️ 100% Free &bull; Zero Server Storage &bull; Mobile &amp; Cyber Cafe Optimized
-      </span>
-      <h1 style="font-size: 2.05rem; margin: 0 0 10px 0; font-weight: 800; line-height: 1.3;">
-        Sarkari Tools &amp; Recruitment Calculators 2026
-      </h1>
-      <p style="font-size: 1.05rem; color: #dbeafe; font-weight: 600; margin: 0 0 10px 0;">
-        सरकारी टूल्स व भर्ती कैलकुलेटर — Fast, Authentic &amp; High-Precision Utility Suite
-      </p>
-      <p style="font-size: 0.94rem; color: #e2e8f0; margin: 0 auto 18px auto; max-width: 760px; line-height: 1.6;">
-        A comprehensive collection of zero-dependency online utility tools designed specifically for Indian competitive examination aspirants (SSC, UP Police, Railway RRB, UPSC, Defence &amp; Banking) and cyber cafe operators. Eliminate application rejections and verify recruitment parameters instantly.
-      </p>
-      
-      <!-- FEATURE PILLS -->
-      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-        <span style="background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.45); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 800;">🎯 Meri Yogyata Job Finder (NEW)</span>
-        <span style="background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.45); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 800;">⚔️ 1v1 Dost Challenge Quiz (NEW)</span>
-        <span style="background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.45); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 800;">🪪 Form Photo Rejection Checker (NEW)</span>
-        <span style="background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">🧮 Negative Marking Calculator</span>
-        <span style="background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">📄 50KB-200KB PDF Maker</span>
-        <span style="background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">📸 20KB-50KB Photo Resizer</span>
-        <span style="background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">🎂 Category Age Calculator</span>
-        <span style="background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">⌨️ Live WPM Typing Test</span>
-      </div>
+    <!-- COMPACT CLEAN HEADER BANNER -->
+    <section class="tools-compact-hero">
+      <h1>🛠️ Sarkari Tools &amp; Calculators 2026</h1>
+      <p>100% Free &amp; Private &bull; Student &amp; Cyber Cafe Quick Utility Hub</p>
     </section>
 
-    <!-- 10 SARKARI UTILITY TOOLS DIRECTORY CARDS -->
-    <div class="tools-directory-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-bottom: 34px;">
+    <!-- 10 COMPACT SARKARI UTILITY TOOLS CARDS -->
+    <div class="tools-directory-grid">
 
-      <!-- FLAGSHIP CARD 1: MERI YOGYATA QUALIFICATION & AGE JOB FINDER -->
-      <div class="tool-hub-card" id="tool-card-meri-yogyata" style="background: #ffffff; border-radius: 16px; border: 2px solid #4f46e5; padding: 24px; box-shadow: 0 8px 22px rgba(79,70,229,0.10); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #eef2ff; border: 1px solid #c7d2fe; font-size: 24px;">
-              🎯
-            </div>
-            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #ffffff; background: linear-gradient(135deg, #312e81, #4f46e5); padding: 4px 10px; border-radius: 6px;">
-              ⭐ Flagship &bull; NEW
-            </span>
+      <!-- 1. MERI YOGYATA JOB FINDER -->
+      <div class="tool-hub-card" id="tool-card-meri-yogyata" style="border-color: #4f46e5;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #eef2ff;">🎯</div>
+          <div class="tool-card-headings">
+            <h2>Meri Yogyata &ndash; Job Finder</h2>
+            <p class="tool-card-sub">पढ़ाई (10th/12th/Grad) व उम्र से सरकारी नौकरी खोजें</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e1b4b; margin: 0 0 8px 0; line-height: 1.35;">
-            &ldquo;Meri Yogyata&rdquo; – Qualification &amp; Age Job Finder
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #4338ca; margin: 0 0 10px 0;">
-            अपनी पढ़ाई, जन्मतिथि व कैटेगरी छूट से पात्र सरकारी नौकरी खोजें
-          </h3>
-          <p style="font-size: 13.5px; color: #475569; line-height: 1.55; margin: 0 0 14px 0;">
-            Select your Qualification (10th, 12th, ITI, Diploma, Graduate, B.Ed), Date of Birth, Category (+3 OBC, +5 SC/ST, +10 PwBD) and State to instantly view every live &amp; upcoming Sarkari form you are eligible for.
-          </p>
-          <ul style="font-size: 12.5px; color: #334155; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Auto Age Calculation + Statutory Category Relaxation</li>
-            <li>Live Closing-Date Countdown for Active Online Forms</li>
-            <li>Filters 10th, 12th, ITI, Engg, Teaching &amp; Degree Posts</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #4f46e5; color: #ffffff;">NEW</span>
         </div>
-        <a href="/meri-yogyata-job-finder" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 50px; background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%); color: #ffffff; border: 1px solid #000000; box-shadow: 0 4px 14px rgba(67,56,202,0.35);">
-          <span>🔍 अपनी पात्र नौकरी खोजें (Find Jobs)</span>
-          <span>&rarr;</span>
+        <a href="/meri-yogyata-job-finder" class="tool-btn-primary" style="background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%); box-shadow: 0 3px 10px rgba(67,56,202,0.3);">
+          <span>🎯 पात्र नौकरी खोजें (Find Eligible Jobs) &rarr;</span>
         </a>
       </div>
 
-      <!-- FLAGSHIP CARD 2: 1v1 DOST CHALLENGE QUIZ -->
-      <div class="tool-hub-card" id="tool-card-dost-challenge" style="background: #ffffff; border-radius: 16px; border: 2px solid #dc2626; padding: 24px; box-shadow: 0 8px 22px rgba(220,38,38,0.10); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; font-size: 24px;">
-              ⚔️
-            </div>
-            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #ffffff; background: linear-gradient(135deg, #991b1b, #dc2626); padding: 4px 10px; border-radius: 6px;">
-              🔥 WhatsApp 1v1 &bull; NEW
-            </span>
+      <!-- 2. 1v1 DOST CHALLENGE QUIZ -->
+      <div class="tool-hub-card" id="tool-card-dost-challenge" style="border-color: #dc2626;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #fef2f2;">⚔️</div>
+          <div class="tool-card-headings">
+            <h2>1v1 Dost Challenge Quiz</h2>
+            <p class="tool-card-sub">2 मिनट, 10 सवाल &ndash; WhatsApp पर दोस्त को चैलेंज भेजें</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35;">
-            1v1 Dost Challenge Sarkari Rapid Quiz
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #dc2626; margin: 0 0 10px 0;">
-            2 मिनट, 10 सवाल — दोस्त को WhatsApp पर लाइव चैलेंज भेजें!
-          </h3>
-          <p style="font-size: 13.5px; color: #475569; line-height: 1.55; margin: 0 0 14px 0;">
-            Solve 10 high-yield bilingual questions in 120 seconds across GK/Polity, UP Police &amp; Hindi, SSC History, or Railway Science &amp; Maths — then share a 1v1 link so your friend gets the exact same 10 questions!
-          </p>
-          <ul style="font-size: 12.5px; color: #334155; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Same-10-Questions Stateless WhatsApp Challenge Link</li>
-            <li>0.1-Second Speed Tie-Breaker &amp; Live 1v1 Winner Card</li>
-            <li>Instant Bilingual Exam Facts &amp; Full Answer Key</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #dc2626; color: #ffffff;">1v1</span>
         </div>
-        <a href="/dost-challenge-quiz" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 50px; background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #ef4444 100%); color: #ffffff; border: 1px solid #000000; box-shadow: 0 4px 14px rgba(220,38,38,0.35);">
-          <span>⚔️ 1v1 क्विज़ चैलेंज खेलें (Start Battle)</span>
-          <span>&rarr;</span>
+        <a href="/dost-challenge-quiz" class="tool-btn-primary" style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #ef4444 100%); box-shadow: 0 3px 10px rgba(220,38,38,0.3);">
+          <span>⚔️ 1v1 क्विज़ बैटल शुरू करें (Start Quiz) &rarr;</span>
         </a>
       </div>
 
-      <!-- FLAGSHIP CARD 3: FORM PHOTO & SIGNATURE REJECTION CHECKER -->
-      <div class="tool-hub-card" id="tool-card-rejection-checker" style="background: #ffffff; border-radius: 16px; border: 2px solid #0d9488; padding: 24px; box-shadow: 0 8px 22px rgba(13,148,136,0.10); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 24px;">
-              🪪
-            </div>
-            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #ffffff; background: linear-gradient(135deg, #0f766e, #0d9488); padding: 4px 10px; border-radius: 6px;">
-              🛡️ Zero Rejection &bull; NEW
-            </span>
+      <!-- 3. FORM PHOTO & SIGNATURE REJECTION CHECKER -->
+      <div class="tool-hub-card" id="tool-card-rejection-checker" style="border-color: #0d9488;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #f0fdfa;">🛡️</div>
+          <div class="tool-card-headings">
+            <h2>Photo &amp; Sign Rejection Checker</h2>
+            <p class="tool-card-sub">अपलोड से पहले फोटो/साइन जांचें + 1-Click Safe JPG</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35;">
-            Form Photo &amp; Signature Rejection Checker
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #0f766e; margin: 0 0 10px 0;">
-            अपलोड से पहले फोटो व सिग्नेचर रिजेक्शन स्कैनर + 1-Click Auto-Fix
-          </h3>
-          <p style="font-size: 13.5px; color: #475569; line-height: 1.55; margin: 0 0 14px 0;">
-            100% private in-browser scanner that audits your Passport Photo or Signature against SSC, Railway RRB, UP Police, BPSC &amp; UPSC rules for KB size, JPG header, blur, aspect ratio, dark background &amp; ink contrast.
-          </p>
-          <ul style="font-size: 12.5px; color: #334155; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>6-Point Live Canvas Background &amp; Blur Risk Audit</li>
-            <li>1-Click Safe JPG Auto-Fix within Exact Commission KB</li>
-            <li>Optional Name &amp; D.O.P. Stamp + White-Paper Ink Boost</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #0d9488; color: #ffffff;">SAFE</span>
         </div>
-        <a href="/form-rejection-checker" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 50px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%); color: #ffffff; border: 1px solid #000000; box-shadow: 0 4px 14px rgba(13,148,136,0.35);">
-          <span>🪪 फोटो व सिग्नेचर स्कैन करें (Scan File)</span>
-          <span>&rarr;</span>
+        <a href="/form-rejection-checker" class="tool-btn-primary" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%); box-shadow: 0 3px 10px rgba(13,148,136,0.3);">
+          <span>🛡️ फोटो व साइन स्कैन करें (Scan File) &rarr;</span>
         </a>
       </div>
 
-      <!-- NEW CARD 1: NEGATIVE MARKING & CUT-OFF CALCULATOR -->
-      <div class="tool-hub-card" id="tool-card-negative-marking" style="background: #ffffff; border-radius: 16px; border: 2px solid #3b82f6; padding: 24px; box-shadow: 0 6px 20px rgba(37,99,235,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #eff6ff; font-size: 24px;">
-              🎯
-            </div>
-            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #ffffff; background: #dc2626; padding: 4px 10px; border-radius: 6px;">
-              🔥 Most Popular &bull; NEW
-            </span>
+      <!-- 4. NEGATIVE MARKING & CUT-OFF CALCULATOR -->
+      <div class="tool-hub-card" id="tool-card-negative-marking" style="border-color: #2563eb;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #eff6ff;">🧮</div>
+          <div class="tool-card-headings">
+            <h2>Negative Marking &amp; Cut-Off</h2>
+            <p class="tool-card-sub">1/4, 1/3, 1/2 नेगेटिव मार्किंग व सेफ स्कोर कैलकुलेटर</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            Exam Negative Marking &amp; Cut-Off Calculator
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #1d4ed8; margin: 0 0 10px 0;">
-            नेगेटिव मार्किंग व सेफ कट-ऑफ स्कोर कैलकुलेटर (1/4, 1/3, 1/2)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Calculate your exact net raw score after Answer Key release or Mock Test. One-click exam presets for UP Police (+2/-0.50), SSC GD, SSC CGL, Railway RRB (1/3 negative), BSSC &amp; UPSSSC with Category-wise Safe Cut-Off check.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Instant Net Score, Penalty Deducted &amp; Accuracy %</li>
-            <li>1-Click Presets: UP Police, SSC GD/CGL, Railway, BSSC</li>
-            <li>Category-Wise Safe Score Check (Gen, OBC, EWS, SC, ST)</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #dbeafe; color: #1e40af;">CBT</span>
         </div>
-        <a href="negative-marking-calculator.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #1e3a8a; color: #ffffff;">
-          <span>नेगेटिव मार्किंग स्कोर जांचें (Calculate Score)</span>
-          <span>&rarr;</span>
+        <a href="negative-marking-calculator.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); box-shadow: 0 3px 10px rgba(37,99,235,0.28);">
+          <span>🧮 नेगेटिव मार्किंग स्कोर जांचें &rarr;</span>
         </a>
       </div>
 
-      <!-- NEW CARD 2: SARKARI DOCUMENT IMAGE TO PDF & COMPRESSOR -->
-      <div class="tool-hub-card" id="tool-card-pdf-compressor" style="background: #ffffff; border-radius: 16px; border: 2px solid #14b8a6; padding: 24px; box-shadow: 0 6px 20px rgba(13,148,136,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #f0fdfa; font-size: 24px;">
-              📄
-            </div>
-            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #ffffff; background: #0d9488; padding: 4px 10px; border-radius: 6px;">
-              ⚡ 50KB - 300KB PDF &bull; NEW
-            </span>
+      <!-- 5. IMAGE TO PDF & COMPRESSOR -->
+      <div class="tool-hub-card" id="tool-card-pdf-compressor" style="border-color: #0891b2;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #ecfeff;">📄</div>
+          <div class="tool-card-headings">
+            <h2>Document Image-to-PDF Maker</h2>
+            <p class="tool-card-sub">मार्कशीट/जाति/निवास फोटो से 50KB&ndash;200KB PDF बनाएं</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            Sarkari Document Image-to-PDF &amp; Compressor
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #0f766e; margin: 0 0 10px 0;">
-            मार्कशीट / जाति / निवास फोटो से PDF कनवर्टर (50KB–200KB)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Convert mobile camera photos (JPG/PNG) of 10th/12th Marksheet, Caste Certificate, Domicile, EWS, and Aadhaar into exact 50KB-100KB or 100KB-200KB A4 PDF for UP Police DigiLocker, SSC, Railway &amp; Scholarship portals.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Exact 50KB-100KB &amp; 100KB-200KB PDF Size Presets</li>
-            <li>Multi-Page Support (Combine Front + Back into 1 PDF)</li>
-            <li>CamScanner Contrast &amp; B&amp;W Xerox Filter &bull; 100% Private</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #cffafe; color: #0e7490;">PDF</span>
         </div>
-        <a href="sarkari-pdf-compressor.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #0d9488; color: #ffffff;">
-          <span>डॉक्यूमेंट PDF बनाएं (Make PDF)</span>
-          <span>&rarr;</span>
+        <a href="sarkari-pdf-compressor.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); box-shadow: 0 3px 10px rgba(8,145,178,0.28);">
+          <span>📄 डॉक्यूमेंट PDF बनाएं (Make PDF) &rarr;</span>
         </a>
       </div>
 
-      <!-- CARD 3: PHOTO & SIGNATURE RESIZER -->
-      <div class="tool-hub-card" id="tool-card-photo-resizer" style="background: #ffffff; border-radius: 16px; border: 2px solid #10b981; padding: 24px; box-shadow: 0 6px 20px rgba(16,185,129,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; font-size: 24px;">
-              📸
-            </div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #047857; background: #d1fae5; padding: 4px 10px; border-radius: 6px;">
-              Essential &bull; 20KB - 50KB
-            </span>
+      <!-- 6. PHOTO & SIGNATURE RESIZER -->
+      <div class="tool-hub-card" id="tool-card-photo-resizer" style="border-color: #16a34a;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #ecfdf5;">📸</div>
+          <div class="tool-card-headings">
+            <h2>Photo &amp; Signature Resizer</h2>
+            <p class="tool-card-sub">20KB&ndash;50KB फोटो व नाम/तारीख (D.O.P) पट्टी लगाएं</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            Sarkari Photo &amp; Signature Resizer
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #059669; margin: 0 0 10px 0;">
-            सरकारी फोटो &amp; साइन रिसाइजर (With Name &amp; Date)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Resize passport photo to exact 20KB-50KB and signature to 10KB-20KB for SSC, UP Police, Railway, UPSC, and Banking portals. Stamp Candidate Name and Date of Photo (DOP) directly onto the image with zero quality loss.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Exact 20KB-50KB Photo &amp; 10KB-20KB Sign Compression</li>
-            <li>Custom Name &amp; Date of Photo (D.O.P) Bottom Strip</li>
-            <li>Zero Server Upload &bull; 100% Client-Side Privacy</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #dcfce7; color: #166534;">20-50KB</span>
         </div>
-        <a href="sarkari-photo-resizer.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #059669; color: #ffffff;">
-          <span>फोटो रिसाइजर खोलें (Open Resizer)</span>
-          <span>&rarr;</span>
+        <a href="sarkari-photo-resizer.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); box-shadow: 0 3px 10px rgba(22,163,74,0.28);">
+          <span>📸 फोटो रिसाइजर खोलें (Resize) &rarr;</span>
         </a>
       </div>
 
-      <!-- CARD 4: AGE CALCULATOR -->
-      <div class="tool-hub-card" id="tool-card-age-calculator" style="background: #ffffff; border-radius: 16px; border: 2px solid #6366f1; padding: 24px; box-shadow: 0 6px 20px rgba(99,102,241,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #eff6ff; font-size: 24px;">
-              🎂
-            </div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #1d4ed8; background: #dbeafe; padding: 4px 10px; border-radius: 6px;">
-              Eligibility Tool
-            </span>
+      <!-- 7. AGE CALCULATOR -->
+      <div class="tool-hub-card" id="tool-card-age-calculator" style="border-color: #1d4ed8;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #eff6ff;">🎂</div>
+          <div class="tool-card-headings">
+            <h2>Sarkari Age Calculator 2026</h2>
+            <p class="tool-card-sub">सटीक आयु सीमा व OBC/SC/ST छूट (Crucial Date) जांचें</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            Sarkari Age &amp; Eligibility Calculator
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #2563eb; margin: 0 0 10px 0;">
-            सरकारी उम्र कैलकुलेटर (आयु सीमा व छूट जांच)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Calculate your exact age in Years, Months, and Days as on the official notification cut-off date (e.g. 01/07/2026 or 01/01/2026). Automatic calculation of OBC, SC, ST, PwD, and Ex-Servicemen age relaxation.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Exact Age Breakdown: Years, Months, Days, Total Weeks &amp; Hours</li>
-            <li>Category Relaxation Matrix (OBC: +3 yrs, SC/ST: +5 yrs)</li>
-            <li>Exam-specific Eligibility Check for UP Police, SSC GD &amp; RRB</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #dbeafe; color: #1d4ed8;">AGE</span>
         </div>
-        <a href="age-calculator.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #2563eb; color: #ffffff;">
-          <span>आयु कैलकुलेटर खोलें (Calculate Age)</span>
-          <span>&rarr;</span>
+        <a href="age-calculator.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); box-shadow: 0 3px 10px rgba(37,99,235,0.28);">
+          <span>🎂 आयु कैलकुलेटर खोलें (Check Age) &rarr;</span>
         </a>
       </div>
 
-      <!-- CARD 5: TYPING SPEED TEST -->
-      <div class="tool-hub-card" id="tool-card-typing-test" style="background: #ffffff; border-radius: 16px; border: 2px solid #f97316; padding: 24px; box-shadow: 0 6px 20px rgba(249,115,22,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #fff7ed; font-size: 24px;">
-              ⌨️
-            </div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #c2410c; background: #ffedd5; padding: 4px 10px; border-radius: 6px;">
-              Skill Evaluation
-            </span>
+      <!-- 8. TYPING SPEED TEST -->
+      <div class="tool-hub-card" id="tool-card-typing-test" style="border-color: #ea580c;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #fff7ed;">⌨️</div>
+          <div class="tool-card-headings">
+            <h2>Hindi &amp; English Typing Test</h2>
+            <p class="tool-card-sub">SSC व Railway पैटर्न लाइव WPM स्पीड व एक्यूरेसी टेस्ट</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            SSC &amp; Railway Typing Speed Test
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #ea580c; margin: 0 0 10px 0;">
-            लाइव टाइपिंग स्पीड टेस्ट (60s &amp; 10 Min Exam Mode)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Practice typing with real exam-grade single-line conveyor ribbon and circular 60s/10-min countdown timers. Instant analysis of Gross WPM, Net WPM, Accuracy %, Keystrokes, and Exam Pass/Fail Verdict.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>SSC CGL, CHSL, Railway NTPC &amp; Court Clerk Evaluation</li>
-            <li>Live WPM, Net Speed, Error Penalty &amp; Character Count</li>
-            <li>Typing Animal Personas &amp; Speed Distribution Benchmarks</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #ffedd5; color: #c2410c;">WPM</span>
         </div>
-        <a href="typing-test.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #ea580c; color: #ffffff;">
-          <span>टाइपिंग टेस्ट शुरू करें (Start Test)</span>
-          <span>&rarr;</span>
+        <a href="typing-test.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); box-shadow: 0 3px 10px rgba(234,88,12,0.28);">
+          <span>⌨️ टाइपिंग टेस्ट शुरू करें (Start Test) &rarr;</span>
         </a>
       </div>
 
-      <!-- CARD 6: PHYSICAL STANDARDS CHECKER -->
-      <div class="tool-hub-card" id="tool-card-physical-standards" style="background: #ffffff; border-radius: 16px; border: 2px solid #ef4444; padding: 24px; box-shadow: 0 6px 20px rgba(239,68,68,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #fef2f2; font-size: 24px;">
-              📏
-            </div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px;">
-              PST / PMT Checker
-            </span>
+      <!-- 9. PHYSICAL STANDARDS CHECKER -->
+      <div class="tool-hub-card" id="tool-card-physical-standards" style="border-color: #b91c1c;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #fef2f2;">📏</div>
+          <div class="tool-card-headings">
+            <h2>Physical Height &amp; Chest Checker</h2>
+            <p class="tool-card-sub">Police, Army व SSC GD हाइट, चेस्ट फुलाव व BMI जांच</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            Physical Standards &amp; Chest/BMI Checker
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #dc2626; margin: 0 0 10px 0;">
-            फिजिकल चेस्ट, हाइट व बीएमआई चेकर (PST/PET)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Check your physical eligibility for UP Police, Delhi Police, SSC GD, Railway RPF, and Indian Army Agniveer. Verifies minimum height, chest expansion (5 cm minimum rule), and WHO Body Mass Index.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>Male &amp; Female Height Standards across 10+ Uniformed Forces</li>
-            <li>Normal &amp; Expanded Chest Analysis (Mandatory 5cm Expansion)</li>
-            <li>Scientific BMI Categorization (Underweight, Normal, Overweight)</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #fee2e2; color: #b91c1c;">PST</span>
         </div>
-        <a href="physical-standards-checker.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #dc2626; color: #ffffff;">
-          <span>शारीरिक मापदंड जांचें (Check Standards)</span>
-          <span>&rarr;</span>
+        <a href="physical-standards-checker.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); box-shadow: 0 3px 10px rgba(220,38,38,0.28);">
+          <span>📏 शारीरिक मापदंड जांचें (PST/BMI) &rarr;</span>
         </a>
       </div>
 
-      <!-- CARD 7: CGPA CONVERTER -->
-      <div class="tool-hub-card" id="tool-card-cgpa-calculator" style="background: #ffffff; border-radius: 16px; border: 2px solid #8b5cf6; padding: 24px; box-shadow: 0 6px 20px rgba(139,92,246,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #faf5ff; font-size: 24px;">
-              📊
-            </div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #7e22ce; background: #f3e8ff; padding: 4px 10px; border-radius: 6px;">
-              Academic Marks
-            </span>
+      <!-- 10. CGPA CONVERTER -->
+      <div class="tool-hub-card" id="tool-card-cgpa-calculator" style="border-color: #7e22ce;">
+        <div class="tool-card-top">
+          <div class="tool-card-ico" style="background: #faf5ff;">📊</div>
+          <div class="tool-card-headings">
+            <h2>CGPA to Percentage Converter</h2>
+            <p class="tool-card-sub">CBSE 9.5 फॉर्मूला व कॉलेज CGPA से सही प्रतिशत निकालें</p>
           </div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; line-height: 1.35;">
-            CGPA to Percentage Converter 2026
-          </h2>
-          <h3 style="font-size: 13.5px; font-weight: 700; color: #9333ea; margin: 0 0 10px 0;">
-            CGPA व प्राप्तांक प्रतिशत कनवर्टर (CBSE &amp; College Formula)
-          </h3>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0 0 14px 0;">
-            Convert CGPA to percentage using the official CBSE 9.5 multiplier, AICTE 10-point scale formula, or university grade standards. Calculate exact 10th, 12th, or graduation aggregate percentage and divisions.
-          </p>
-          <ul style="font-size: 12.5px; color: #475569; padding-left: 18px; margin: 0 0 18px 0; line-height: 1.6;">
-            <li>CBSE Official 9.5 Conversion Multiplier (CBSE 10th/12th)</li>
-            <li>Engineering &amp; Degree University Formulas (AICTE / UGC)</li>
-            <li>Subject-wise Best 5 Marks &amp; 1st/2nd/3rd Division Evaluation</li>
-          </ul>
+          <span class="tool-tag-mini" style="background: #f3e8ff; color: #7e22ce;">9.5x</span>
         </div>
-        <a href="cgpa-percentage-calculator.html" class="tool-btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px; background: #9333ea; color: #ffffff;">
-          <span>CGPA कनवर्टर खोलें (Convert CGPA)</span>
-          <span>&rarr;</span>
+        <a href="cgpa-percentage-calculator.html" class="tool-btn-primary" style="background: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%); box-shadow: 0 3px 10px rgba(147,51,234,0.28);">
+          <span>📊 CGPA कनवर्टर खोलें (Convert) &rarr;</span>
         </a>
       </div>
 
@@ -720,7 +644,7 @@
             Q1. Are AapkaResult Sarkari Tools 100% free for students and cyber cafes?
           </h3>
           <p style="font-size: 0.92rem; color: #475569; margin: 0; line-height: 1.6;">
-            Yes, all 7 utility tools on AapkaResult.in are 100% free with unlimited usage. We do not require registration, phone numbers, or credit card details. Cyber cafe operators and candidates across India can use them freely to prepare their application forms.
+            Yes, all 10 utility tools on AapkaResult.in are 100% free with unlimited usage. We do not require registration, phone numbers, or credit card details. Cyber cafe operators and candidates across India can use them freely to prepare their application forms.
           </p>
         </div>
 

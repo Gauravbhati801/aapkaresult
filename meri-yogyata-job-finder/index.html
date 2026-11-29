@@ -82,39 +82,48 @@
   <meta name="google-adsense-account" content="ca-pub-8748745076492284">
 
   <style>
-    .yogyata-wrap { max-width: 1080px; margin: 22px auto 45px; padding: 0 14px; box-sizing: border-box; }
-    .yogyata-hero { background: #f8fafc; border: 1px solid #000000; border-radius: 12px; padding: 24px 22px; margin-bottom: 22px; }
-    .yogyata-badge { display: inline-block; background: #0f172a; color: #ffffff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.4px; margin-bottom: 10px; }
-    .yogyata-title { font-size: 25px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35; }
-    .yogyata-sub { font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6; }
-    .yogyata-form-card { background: #ffffff; border: 1px solid #000000; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
-    .yogyata-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    html, body { overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
+    .yogyata-wrap { width: 100%; max-width: 1080px; margin: 22px auto 45px; padding: 0 14px; box-sizing: border-box; overflow-x: hidden; }
+    .yogyata-hero { background: #f8fafc; border: 1px solid #000000; border-radius: 12px; padding: 24px 22px; margin-bottom: 22px; box-sizing: border-box; max-width: 100%; }
+    .yogyata-badge { display: inline-block; background: #0f172a; color: #ffffff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.4px; margin-bottom: 10px; max-width: 100%; box-sizing: border-box; }
+    .yogyata-title { font-size: 25px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35; overflow-wrap: break-word; }
+    .yogyata-sub { font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6; overflow-wrap: break-word; }
+    .yogyata-form-card { background: #ffffff; border: 1px solid #000000; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); box-sizing: border-box; max-width: 100%; }
+    .yogyata-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+    .yf-field { min-width: 0; max-width: 100%; box-sizing: border-box; }
     .yf-field label { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .yf-field select, .yf-field input { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; color: #0f172a; background: #f8fafc; box-sizing: border-box; font-family: inherit; }
+    .yf-field select, .yf-field input { display: block; width: 100%; max-width: 100%; min-width: 0; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; color: #0f172a; background: #f8fafc; box-sizing: border-box; font-family: inherit; }
     .yf-field select:focus, .yf-field input:focus { outline: none; border-color: #0f172a; background: #ffffff; }
     .yf-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
-    .yf-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%); color: #ffffff; border: 1px solid #000000; padding: 13px 28px; border-radius: 50px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 5px 16px rgba(67,56,202,0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .yf-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%); color: #ffffff; border: 1px solid #000000; padding: 13px 28px; border-radius: 50px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 5px 16px rgba(67,56,202,0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; line-height: 1.35; }
     .yf-btn::after { content: ""; position: absolute; top: -60%; left: -150%; width: 48%; height: 220%; background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%); transform: rotate(25deg); pointer-events: none; animation: yfGlassSweep 4s cubic-bezier(0.4,0,0.2,1) infinite; }
     @keyframes yfGlassSweep { 0% { left: -150%; } 28%, 100% { left: 200%; } }
     .yf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(67,56,202,0.52); background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%); }
     .yf-btn:active { transform: translateY(1px) scale(0.98); }
-    .yf-summary-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; font-size: 13.5px; font-weight: 700; color: #0f172a; }
-    .job-match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 28px; }
-    .jm-card { background: #ffffff; border: 1px solid #000000; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .yf-summary-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13.5px; font-weight: 700; color: #0f172a; box-sizing: border-box; max-width: 100%; }
+    .job-match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; margin-bottom: 28px; width: 100%; box-sizing: border-box; }
+    .jm-card { background: #ffffff; border: 1px solid #000000; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease, box-shadow 0.18s ease; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
     .jm-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
     .jm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .jm-pill-live { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; border: 1px solid #86efac; }
     .jm-pill-upcoming { background: #eff6ff; color: #1e40af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; border: 1px solid #bfdbfe; }
     .jm-days { font-size: 11.5px; font-weight: 800; color: #b91c1c; }
-    .jm-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.4; }
+    .jm-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.4; overflow-wrap: break-word; }
     .jm-meta { list-style: none; padding: 0; margin: 0 0 14px 0; font-size: 13px; color: #334155; line-height: 1.7; }
     .jm-meta li strong { color: #0f172a; }
-    .jm-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; padding: 11px 16px; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #ffffff !important; text-decoration: none !important; border: 1px solid #000000; border-radius: 50px; font-size: 13.5px; font-weight: 800; box-sizing: border-box; box-shadow: 0 3px 10px rgba(37,99,235,0.28); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .jm-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; padding: 11px 16px; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #ffffff !important; text-decoration: none !important; border: 1px solid #000000; border-radius: 50px; font-size: 13.5px; font-weight: 800; box-sizing: border-box; box-shadow: 0 3px 10px rgba(37,99,235,0.28); transition: transform 0.18s ease, box-shadow 0.18s ease; white-space: normal; text-align: center; line-height: 1.35; }
     .jm-link:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,99,235,0.45); background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%); }
+    .yogyata-table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; box-sizing: border-box; margin: 16px 0 22px; }
     @media (max-width: 768px) {
-      .yogyata-title { font-size: 20px; }
-      .yogyata-form-card { padding: 16px 14px; }
-      .yf-btn { width: 100%; }
+      .yogyata-wrap { margin: 12px auto 30px; padding: 0 10px; }
+      .yogyata-hero { padding: 16px 14px; margin-bottom: 14px; }
+      .yogyata-title { font-size: 19px; }
+      .yogyata-sub { font-size: 13.5px; }
+      .yogyata-form-card { padding: 15px 12px; margin-bottom: 16px; }
+      .yogyata-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+      .job-match-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+      .jm-card { padding: 14px 12px; }
+      .yf-btn { width: 100%; padding: 12px 16px; font-size: 14px; }
     }
   </style>
 </head>
@@ -259,8 +268,8 @@
       </div>
 
       <h2 class="sub-heading">Quick Qualification-to-Post Eligibility Reference Table (2026&ndash;2027)</h2>
-      <div style="overflow-x:auto; margin: 16px 0 22px;">
-        <table class="sarkari-table" style="width:100%; border-collapse:collapse; background:#ffffff;">
+      <div class="yogyata-table-scroll">
+        <table class="sarkari-table" style="width:100%; min-width: 520px; border-collapse:collapse; background:#ffffff;">
           <thead>
             <tr style="background:#0f172a; color:#ffffff;">
               <th style="padding:10px 12px; text-align:left;">Minimum Qualification</th>
