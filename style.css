@@ -5041,6 +5041,12 @@ img, svg {
   padding: 0 !important;
 }
 
+.sarkari-links-cell .sarkari-box-title {
+  margin: 0 !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+
 
 .useful-links-table {
   width: 100% !important;
@@ -5524,6 +5530,12 @@ img, svg {
 
   .sarkari-links-cell {
     padding: 0 !important;
+  }
+
+  .sarkari-links-cell .sarkari-box-title {
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .sarkari-click-btn {
